@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>农业机械展示 · 全膜半膜两用机</title>
+<meta name="description" content="农田耕作技术｜快手视频《农业机械展示 · 全膜半膜两用机》">
+<meta name="theme-color" content="#ff2c54">
+<!-- ============================================================
+     【只需改这里】换视频时只改下面这一行链接即可，二维码永久不变
+     ============================================================ -->
+<script>
+window.VIDEO_CONFIG = {
+  url:   "https://v.kuaishou.com/K2uM8qwY",          // ← 快手视频链接（唯一需要改的地方）
+  title: "农业机械展示 · 全膜半膜两用机",              // ← 视频标题
+  desc:  "农田耕作技术",                              // ← 副标题/栏目
+  plays: "1370",                                     // ← 播放量（可留空 "" 则不显示）
+  site:  "快手"                                       // ← 来源平台名
+};
+</script>
+<style>
+  :root{
+    --ks-red:#ff2c54; --ks-red-d:#e01444;
+    --text:#16181c; --sub:#5a6069; --line:#eceef1; --bg:#f5f6f8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#fff 0%,var(--bg) 100%);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    color:var(--text);padding:24px;
+  }
+  .card{
+    width:100%;max-width:380px;background:#fff;border-radius:22px;
+    box-shadow:0 12px 40px rgba(20,22,28,.10);overflow:hidden;
+    animation:rise .5s cubic-bezier(.2,.8,.3,1);
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  .cover{
+    height:200px;position:relative;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#ff2c54 0%,#ff7a3d 55%,#ffb03a 100%);
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 78% 22%,rgba(255,255,255,.38),transparent 46%);
+  }
+  /* 装饰纹理 */
+  .cover::before{
+    content:"";position:absolute;width:220px;height:220px;right:-70px;bottom:-90px;
+    border:28px solid rgba(255,255,255,.14);border-radius:50%;
+  }
+  .play{
+    position:relative;z-index:2;width:70px;height:70px;border-radius:50%;
+    background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.18);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.18),0 0 0 0 rgba(255,255,255,.5)}
+    50%{box-shadow:0 8px 24px rgba(0,0,0,.18),0 0 0 14px rgba(255,255,255,0)}
+  }
+  .play svg{width:28px;height:28px;margin-left:4px;fill:var(--ks-red)}
+  .badge{
+    position:absolute;left:16px;top:16px;z-index:2;background:rgba(0,0,0,.34);
+    color:#fff;font-size:12px;padding:5px 11px;border-radius:999px;
+    backdrop-filter:blur(6px);letter-spacing:.4px;
+  }
+
+  .body{padding:26px 24px 24px;text-align:center}
+  h1{margin:0 0 10px;font-size:20px;line-height:1.45;font-weight:700}
+  .meta{margin:0 0 22px;font-size:14px;color:var(--sub);line-height:1.6}
+  .meta em{font-style:normal;color:var(--ks-red);font-weight:600}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:linear-gradient(135deg,var(--ks-red),var(--ks-red-d));color:#fff;
+    text-decoration:none;font-size:16px;font-weight:600;padding:15px 20px;
+    border-radius:999px;box-shadow:0 8px 20px rgba(255,44,84,.30);
+    transition:transform .15s ease,box-shadow .15s ease,opacity .2s;
+    border:0;width:100%;cursor:pointer;font-family:inherit;
+  }
+  .btn:active{transform:scale(.97);box-shadow:0 4px 12px rgba(255,44,84,.24)}
+  .btn svg{width:19px;height:19px;fill:#fff;flex:0 0 auto}
+
+  .sub-actions{display:flex;gap:10px;margin-top:12px}
+  .ghost{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    background:#f6f7f9;border:1px solid var(--line);color:var(--sub);
+    font-size:13.5px;font-weight:500;padding:12px;border-radius:12px;
+    cursor:pointer;font-family:inherit;transition:background .15s,color .15s;
+  }
+  .ghost:active{background:#eceef2}
+  .ghost.done{color:#16a34a;border-color:#bbf7d0;background:#f0fdf4}
+  .ghost svg{width:15px;height:15px;fill:currentColor}
+
+  .tip{margin:16px 0 0;font-size:12.5px;color:#9aa0a8;line-height:1.7}
+  .foot{margin-top:18px;font-size:11.5px;color:#b6bbc2;line-height:1.6}
+
+  .toast{
+    position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);
+    background:rgba(22,24,28,.92);color:#fff;font-size:13.5px;
+    padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:99;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="cover">
+    <span class="badge" id="badge">快手 · 农业机械</span>
+    <div class="play">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+  </div>
+
+  <div class="body">
+    <h1 id="title">农业机械展示 · 全膜半膜两用机</h1>
+    <p class="meta" id="meta">农田耕作技术</p>
+
+    <a class="btn" id="go" href="#" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <span id="goText">打开快手观看视频</span>
+    </a>
+
+    <div class="sub-actions">
+      <button class="ghost" id="copyBtn">
+        <svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+        复制链接
+      </button>
+      <button class="ghost" id="shareBtn">
+        <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A2.99 2.99 0 0 0 3 12a3 3 0 0 0 5.04 2.19l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg>
+        分享
+      </button>
+    </div>
+
+    <p class="tip" id="tip">点击上方按钮跳转，或用快手 App 扫码/搜索观看</p>
+    <div class="foot">页面长期有效 · 视频更新时仅需替换链接，二维码无需重制</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var C = window.VIDEO_CONFIG || {};
+  var url = C.url || "#";
+
+  // ---- 渲染内容 ----
+  document.getElementById('title').textContent = C.title || '视频';
+  document.getElementById('badge').textContent = (C.site || '快手') + ' · 视频';
+  document.getElementById('goText').textContent = '打开' + (C.site || '快手') + '观看视频';
+
+  var metaParts = [];
+  if (C.desc)  metaParts.push(C.desc);
+  if (C.plays) metaParts.push('该作品被播放过 ' + C.plays + ' 次');
+  document.getElementById('meta').innerHTML = metaParts.length
+    ? metaParts.join(' ｜ ').replace(C.plays, '<em>' + C.plays + '</em>')
+    : '';
+
+  document.getElementById('go').href = url;
+
+  // ---- 判断环境 ----
+  var ua = navigator.userAgent.toLowerCase();
+  var isKuaishou = /kuaishou|kwai|gifshow/.test(ua);
+  var isWechat = /micromessenger/.test(ua);
+  var isMobile = /android|iphone|ipad|ipod|harmony/.test(ua);
+
+  if (isWechat) {
+    document.getElementById('tip').textContent =
+      '微信内无法直接跳转，请点右上角「···」→ 在浏览器中打开，或复制链接到快手 App';
+  } else if (isKuaishou) {
+    document.getElementById('tip').textContent = '正在为你打开视频…';
+    location.replace(url);
+  }
+
+  // ---- 跳转 ----
+  document.getElementById('go').addEventListener('click', function(e){
+    if (!url || url === '#') { e.preventDefault(); toast('链接未配置'); return; }
+    if (isWechat) {
+      e.preventDefault();
+      toast('请点右上角「···」选择「在浏览器打开」');
+      return;
+    }
+    // 正常跳转，由浏览器决定是否唤起 App
+  });
+
+  // ---- 复制 ----
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var btn = this;
+    var done = function(){
+      btn.classList.add('done');
+      btn.lastChild.textContent = ' 已复制';
+      toast('链接已复制');
+      setTimeout(function(){
+        btn.classList.remove('done');
+        btn.lastChild.textContent = ' 复制链接';
+      }, 2000);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else { fallback(); }
+
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(err){ toast('复制失败，请长按链接手动复制'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // ---- 分享 ----
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if (navigator.share) {
+      navigator.share({
+        title: C.title || '视频',
+        text: (C.desc ? C.desc + ' ' : '') + '快来看看这个视频',
+        url: url
+      }).catch(function(){});
+    } else {
+      toast('当前浏览器不支持分享，请复制链接');
+    }
+  });
+
+  // ---- Toast ----
+  var toastEl = document.getElementById('toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+  window.__toast = toast;
+})();
+</script>
+</body>
+</html>
