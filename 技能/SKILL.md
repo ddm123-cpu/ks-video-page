@@ -129,15 +129,48 @@ python3 <skill-directory>/scripts/verify.py "$URL" "<期望标题关键词>"
 
 网页改法：GitHub 打开 `videos.json` → 铅笔 ✏️ → 追加对象（注意逗号）→ Commit。
 
-脚本改法：
+脚本改法（**加完自动备份**）：
 ```bash
 python3 <skill-directory>/scripts/add_video.py --deploy /tmp/ksdeploy \
+  --base "https://<账号>.github.io/<repo>/" \
   --url "https://v.kuaishou.com/xxx" --title "标题" --desc "副标题" --plays "1234"
 ```
+
+`add_video.py` 默认会：追加视频 → 推送 main → 重建全部二维码 → **自动备份**。
+加 `--no-backup` 可跳过备份，`--no-push` 可跳过推送（本地测试用）。
+
+## 备份机制
+
+三层备份，因为 `/workspace` 活不过沙箱重建：
+
+| 层级 | 位置 | 持久性 |
+|---|---|---|
+| 1 | `/workspace/备份_<日期>/` | 沙箱内，临时 |
+| 2 | zip 包（用户下载到本地） | 永久 |
+| 3 | **GitHub `backup` 分支** | **永久** ⭐ |
+
+单独执行备份：
+```bash
+python3 <skill-directory>/scripts/backup.py --deploy /tmp/ksdeploy
+```
+
+备份内容：`源码/` `二维码/` `技能/` `文档/` + `还原.sh`。
+
+实现要点：用 `git worktree` 在 `/tmp` 建临时工作区操作 `backup` 分支，**不污染主工作区**，
+主分支始终保持干净。`backup` 分支与 `main` 完全隔离，不影响 Pages 线上页面。
+
+### 恢复
+
+```bash
+bash /workspace/备份_<日期>/还原.sh
+```
+
+自动：还原源码 → 还原二维码 → 还原技能 → 推回 GitHub → 验证线上 200。
 
 ## 交付话术要点
 
 - 明确告诉用户**哪张是长期有效的**（指向跳转页的那张），哪张不是（直接编码短链的）
 - 说清失效风险转移：从"平台说了算"变成"你自己的托管账号说了算"
 - 提醒印刷尺寸 ≥2.5cm、留白 ≥1cm、印完实测
-- 提醒备份 `index.html` + `videos.json`
+- 提醒用户把 zip 备份**下载到本地**，GitHub 那份虽可靠但换账号/误删仍有风险
+- `videos.json` 是最关键文件（记录所有 id 和链接），id 发布后不能改

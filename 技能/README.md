@@ -16,12 +16,14 @@
 ```
 ks-video-qrcode/
 ├── SKILL.md                  # 技能主文档（触发条件、流程、坑）
+├── README.md                 # 快速上手
 ├── assets/
 │   ├── index.html            # 跳转页模板（多视频版，?id= 区分）
 │   └── videos.json           # 视频配置模板
 └── scripts/
     ├── build_qrs.py          # 批量生成二维码 + 总表 + 印刷版
-    ├── add_video.py          # 追加视频 → 推送 → 重出码
+    ├── add_video.py          # 追加视频 → 推送 → 重出码 → 自动备份
+    ├── backup.py             # 三层备份（本地 + zip + GitHub backup 分支）
     └── verify.py             # cv2 解码 + Playwright 渲染双重校验
 ```
 
@@ -34,12 +36,15 @@ python3 scripts/build_qrs.py \
   --deploy /path/to/deploy \
   --out /workspace/二维码
 
-# 2. 加视频（自动分配 id、推送、重出码）
+# 2. 加视频（自动分配 id、推送、重出码、备份）
 python3 scripts/add_video.py \
   --deploy /path/to/deploy --base "https://user.github.io/repo/" \
   --url "https://v.kuaishou.com/xxx" --title "标题" --desc "副标题" --plays "1234"
 
-# 3. 验证（必须做）
+# 3. 单独备份
+python3 scripts/backup.py --deploy /path/to/deploy
+
+# 4. 验证（必须做）
 python3 scripts/verify.py "二维码.png" "页面URL" "标题关键词"
 ```
 
