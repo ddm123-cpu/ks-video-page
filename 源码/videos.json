@@ -1,0 +1,14 @@
+{
+  "_说明": "每加一个视频，在 videos 里追加一个对象即可。id 用于生成网址和二维码，一旦发布不要修改。",
+  "videos": [
+    {
+      "id": "quanmo-banmo",
+      "url": "https://v.kuaishou.com/K2uM8qwY",
+      "title": "农业机械展示 · 全膜半膜两用机",
+      "desc": "农田耕作技术",
+      "plays": "1370",
+      "site": "快手",
+      "date": "2026-12-12"
+    }
+  ]
+}

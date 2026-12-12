@@ -1,0 +1,12 @@
+{
+  "videos": [
+    {
+      "id": "demo-001",
+      "url": "https://v.kuaishou.com/替换为真实链接",
+      "title": "示例视频标题",
+      "desc": "示例副标题",
+      "plays": "0",
+      "site": "快手"
+    }
+  ]
+}
