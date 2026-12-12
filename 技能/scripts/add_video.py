@@ -64,6 +64,7 @@ def main():
     ap.add_argument("--plays", default="")
     ap.add_argument("--file")
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--no-backup", action="store_true", help="跳过自动备份")
     a = ap.parse_args()
 
     jp = os.path.join(a.deploy, "videos.json")
@@ -91,6 +92,15 @@ def main():
         here = os.path.dirname(os.path.abspath(__file__))
         subprocess.run([sys.executable, os.path.join(here, "build_qrs.py"),
                         "--base", a.base, "--deploy", a.deploy])
+
+    # 自动备份（默认开启，--no-backup 可关闭）
+    if not a.no_backup:
+        here = os.path.dirname(os.path.abspath(__file__))
+        print("==> 自动备份中...")
+        r = subprocess.run([sys.executable, os.path.join(here, "backup.py"),
+                            "--deploy", a.deploy])
+        if r.returncode != 0:
+            print("[WARN] 备份未完成，可稍后手动执行 backup.py")
 
 
 if __name__ == "__main__":
